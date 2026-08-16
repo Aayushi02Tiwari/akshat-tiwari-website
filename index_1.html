@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshat Tiwari & Associates | Chartered Accountants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ece8d6; --paper-card:#f7f5ec; --paper-deep:#e2ddc3;
+  --ink:#16263b; --ink-soft:#46536a;
+  --brass:#a9812e; --brass-light:#c9a758;
+  --green:#2f5d4a; --green-tint:#e1e8de; --stamp:#9c3a32; --line:#c7bf9f;
+  --font-display:'Fraunces',serif; --font-body:'Inter',sans-serif; --font-mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.5;}
+a{color:inherit;} img{max-width:100%;display:block;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+@media (max-width:640px){.wrap{padding:0 20px;}}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);font-weight:600;}
+h1,h2,h3{font-family:var(--font-display);color:var(--ink);font-weight:600;line-height:1.1;}
+
+header{position:sticky;top:0;z-index:50;background:var(--ink);border-bottom:3px solid var(--brass);}
+.nav-inner{max-width:1120px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:76px;}
+.brand{display:flex;align-items:center;gap:12px;color:#f2efe3;text-decoration:none;}
+.brand-mark{width:38px;height:38px;border-radius:50%;border:2px solid var(--brass-light);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--brass-light);}
+.brand-text{font-family:var(--font-display);font-size:19px;font-weight:600;}
+.brand-text span{display:block;font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;color:#a9b4c4;font-weight:400;text-transform:uppercase;margin-top:2px;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-btn{font-family:var(--font-mono);font-size:12.5px;font-weight:600;background:transparent;color:#d9d4c2;border:1px solid rgba(255,255,255,0.25);padding:9px 16px;border-radius:3px;cursor:pointer;}
+.nav-btn:hover{border-color:var(--brass-light);color:#fff;}
+.nav-btn.primary{background:var(--brass-light);color:var(--ink);border-color:var(--brass-light);}
+.nav-btn.primary:hover{background:#dcbb70;}
+.pill{font-family:var(--font-mono);font-size:11px;padding:5px 10px;border-radius:20px;background:rgba(201,167,88,.18);color:var(--brass-light);letter-spacing:.04em;}
+
+.hero{padding:88px 0 72px;}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:44px;}}
+.hero-rule{width:64px;height:2px;background:var(--brass);margin-bottom:22px;}
+.hero h1{font-size:clamp(34px,5.2vw,56px);letter-spacing:-.01em;margin-bottom:18px;}
+.hero p.lead{font-size:17.5px;color:var(--ink-soft);max-width:480px;margin-bottom:28px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+.btn{font-family:var(--font-mono);font-size:13px;font-weight:600;padding:14px 26px;border-radius:3px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary{background:var(--ink);color:#f2efe3;box-shadow:0 3px 0 var(--brass);}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);}
+.stamp-wrap{display:flex;justify-content:center;}
+.stamp{width:min(300px,75vw);}
+
+.strip{background:var(--ink);color:#f2efe3;padding:16px 0;overflow:hidden;}
+.strip-inner{display:flex;gap:48px;white-space:nowrap;width:max-content;animation:scroll-strip 26s linear infinite;}
+.strip:hover .strip-inner{animation-play-state:paused;}
+@keyframes scroll-strip{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.strip-item{font-family:var(--font-mono);font-size:13px;display:flex;align-items:center;gap:10px;}
+.strip-item .dot{width:5px;height:5px;border-radius:50%;background:var(--brass-light);}
+.strip-item b{color:var(--brass-light);}
+
+.section{padding:76px 0;}
+.section-head{max-width:640px;margin-bottom:44px;}
+.section-head h2{font-size:clamp(26px,3.4vw,36px);margin-top:8px;}
+.section-head p{color:var(--ink-soft);margin-top:12px;font-size:16px;}
+
+.ledger{background:var(--paper-card);border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+.ledger-row{display:grid;grid-template-columns:1.6fr 1fr;padding:18px 24px;align-items:center;gap:16px;border-bottom:1px solid var(--line);}
+.ledger-row.head{background:var(--ink);color:#f2efe3;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:12px 24px;}
+.ledger-row:nth-child(even):not(.head){background:var(--green-tint);}
+.ledger-row:last-child{border-bottom:none;}
+.ledger-cat{font-weight:600;font-size:14.5px;}
+.ledger-date{font-family:var(--font-mono);font-size:14px;font-weight:600;justify-self:end;}
+@media (max-width:640px){.ledger-row{grid-template-columns:1fr;}.ledger-date{justify-self:start;}}
+
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+@media (max-width:860px){.services-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.services-grid{grid-template-columns:1fr;}}
+.service-cell{background:var(--paper-card);padding:20px;display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:500;}
+.service-cell:before{content:"✓";color:var(--green);font-weight:700;flex-shrink:0;}
+
+.docs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;}
+@media (max-width:640px){.docs-grid{grid-template-columns:1fr;}}
+.doc-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px;}
+.doc-item:before{content:"✓";color:var(--brass);font-weight:700;}
+
+.trust-bar{background:var(--green);color:#f2efe3;padding:44px 0;}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;}
+@media (max-width:760px){.trust-grid{grid-template-columns:repeat(2,1fr);}}
+.trust-item .num{font-family:var(--font-display);font-size:15px;font-weight:600;margin-bottom:6px;}
+.trust-item p{font-family:var(--font-mono);font-size:11px;opacity:.85;}
+
+.contact{background:var(--ink);color:#f2efe3;}
+.contact .section-head h2{color:#f2efe3;} .contact .section-head p{color:#b9c1cf;}
+.contact-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:28px;max-width:520px;}
+.contact-line{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);}
+.contact-line:last-child{border-bottom:none;}
+.contact-line b{display:block;font-size:11px;font-family:var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:#8fa0b5;margin-bottom:3px;}
+.contact-line a,.contact-line span{font-size:15px;text-decoration:none;color:#f2efe3;}
+
+footer{background:#0f1c2c;color:#8fa0b5;padding:28px 0;font-family:var(--font-mono);font-size:12px;}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-admin{background:none;border:none;color:#546177;cursor:pointer;font-family:var(--font-mono);font-size:11px;text-decoration:underline;}
+
+/* ===== Modal & Admin Panel ===== */
+.overlay{position:fixed;inset:0;background:rgba(15,20,30,.55);display:none;align-items:center;justify-content:center;z-index:200;padding:20px;}
+.overlay.show{display:flex;}
+.modal{background:var(--paper-card);border-radius:8px;max-width:400px;width:100%;padding:32px;border:1px solid var(--line);}
+.modal h3{margin-bottom:6px;} .modal p{color:var(--ink-soft);font-size:13.5px;margin-bottom:20px;}
+.field{margin-bottom:14px;}
+.field label{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px;}
+.field input,.field textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:4px;font-family:var(--font-body);font-size:14px;background:#fff;}
+.field textarea{resize:vertical;min-height:80px;font-family:var(--font-mono);font-size:12.5px;}
+.modal-actions{display:flex;gap:10px;margin-top:18px;}
+.modal-actions button{flex:1;font-family:var(--font-mono);font-weight:600;font-size:13px;padding:12px;border-radius:4px;cursor:pointer;border:none;}
+.btn-save{background:var(--green);color:#fff;} .btn-cancel{background:transparent;border:1px solid var(--line) !important;color:var(--ink-soft);}
+.msg{font-family:var(--font-mono);font-size:12.5px;margin-top:10px;padding:8px 10px;border-radius:4px;display:none;}
+.msg.error{display:block;background:#fbe3e1;color:var(--stamp);}
+.msg.ok{display:block;background:var(--green-tint);color:var(--green);}
+
+.admin-drawer{position:fixed;top:0;right:0;height:100vh;width:min(420px,92vw);background:var(--paper-card);border-left:1px solid var(--line);z-index:150;transform:translateX(100%);transition:transform .25s ease;overflow-y:auto;padding:28px;}
+.admin-drawer.show{transform:translateX(0);}
+.admin-drawer h3{margin-bottom:4px;}
+.admin-drawer .sub{color:var(--ink-soft);font-size:13px;margin-bottom:20px;}
+.admin-drawer hr{border:none;border-top:1px dashed var(--line);margin:18px 0;}
+.close-x{position:absolute;top:20px;right:20px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--ink-soft);}
+.admin-fab{position:fixed;bottom:24px;right:24px;background:var(--brass-light);color:var(--ink);border:none;border-radius:30px;padding:14px 22px;font-family:var(--font-mono);font-weight:600;font-size:13px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:120;display:none;}
+.admin-fab.show{display:block;}
+.editing-badge{position:fixed;top:86px;left:0;right:0;background:var(--stamp);color:#fff;text-align:center;padding:8px;font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;z-index:100;display:none;}
+.editing-badge.show{display:block;}
+</style>
+</head>
+<body>
+
+<div class="editing-badge" id="editingBadge">● LIVE ADMIN MODE — changes save instantly for every visitor</div>
+
+<header>
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">CA</span>
+      <span class="brand-text">Akshat Tiwari &amp; Associates<span>Chartered Accountants</span></span>
+    </a>
+    <div class="nav-right">
+      <span class="pill" id="statusPill">Client view</span>
+      <button class="nav-btn" id="loginBtn">Admin login</button>
+      <button class="nav-btn primary" id="editBtn" style="display:none;">Edit content</button>
+      <button class="nav-btn" id="logoutBtn" style="display:none;">Log out</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-rule"></div>
+      <p class="eyebrow">Integrity · Expertise · Trust</p>
+      <h1 id="heroTitle">Your trust, filed and formalised.</h1>
+      <p class="lead" id="heroSubtitle">A Chartered Accountancy practice handling income tax, GST, audit and company compliance for individuals and businesses.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" id="phoneLink1" href="tel:+919303059693">Call for consultation</a>
+        <a class="btn btn-ghost" href="#deadlines">View filing deadlines</a>
+      </div>
+    </div>
+    <div class="stamp-wrap">
+      <svg class="stamp" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <defs><path id="circlePath" d="M 150,150 m -110,0 a 110,110 0 1,1 220,0 a 110,110 0 1,1 -220,0"/></defs>
+        <circle cx="150" cy="150" r="128" fill="none" stroke="#9c3a32" stroke-width="4"/>
+        <circle cx="150" cy="150" r="112" fill="none" stroke="#9c3a32" stroke-width="1.5"/>
+        <text font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" letter-spacing="3" fill="#9c3a32"><textPath href="#circlePath" startOffset="2%">AKSHAT TIWARI &amp; ASSOCIATES</textPath></text>
+        <text font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" letter-spacing="3" fill="#9c3a32"><textPath href="#circlePath" startOffset="52%">CHARTERED ACCOUNTANTS</textPath></text>
+        <text x="150" y="140" text-anchor="middle" font-family="Fraunces, serif" font-size="46" font-weight="700" fill="#9c3a32">CA</text>
+        <text x="150" y="172" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#9c3a32">VERIFIED &amp; FILED</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="strip-inner" id="stripInner"></div></div>
+
+<section class="section" id="deadlines" style="background:var(--paper-deep);">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">FY 2025–26 (AY 2026–27)</p>
+      <h2>Income Tax Return — due dates</h2>
+    </div>
+    <div class="ledger">
+      <div class="ledger-row head"><span>Category</span><span style="text-align:right;">Due date</span></div>
+      <div class="ledger-row"><span class="ledger-cat">Salary / Capital Gains / Interest income (ITR-1, ITR-2)</span><span class="ledger-date" id="d1">31 JUL 2026</span></div>
+      <div class="ledger-row"><span class="ledger-cat">Business / Professional income, non-audit (ITR-3, ITR-4)</span><span class="ledger-date" id="d2">31 AUG 2026</span></div>
+      <div class="ledger-row"><span class="ledger-cat">Cases requiring tax audit</span><span class="ledger-date" id="d3">31 OCT 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">All your business needs</p>
+      <h2>Services, under one roof.</h2>
+    </div>
+    <div class="services-grid" id="servicesGrid"></div>
+  </div>
+</section>
+
+<div class="trust-bar"><div class="wrap trust-grid">
+  <div class="trust-item"><div class="num">Trusted Expertise</div><p>QUALIFIED &amp; PRACTICE-LED</p></div>
+  <div class="trust-item"><div class="num">Accurate &amp; Reliable</div><p>REVIEWED, LINE BY LINE</p></div>
+  <div class="trust-item"><div class="num">Timely Compliance</div><p>NOTHING FILED LATE</p></div>
+  <div class="trust-item"><div class="num">Grow Your Business</div><p>ADVISORY BEYOND FILING</p></div>
+</div></div>
+
+<section class="section" id="documents">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Before your appointment</p><h2>Documents you'll need</h2></div>
+    <div class="docs-grid" id="docsGrid"></div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Get in touch</p><h2>Let's handle the complexity.</h2></div>
+    <div class="contact-card">
+      <div class="contact-line"><div><b>Phone</b><a id="phoneLink2" href="tel:+919303059693">+91 93030 59693</a></div></div>
+      <div class="contact-line"><div><b>Email</b><a id="emailLink" href="mailto:caakshat010326@gmail.com">caakshat010326@gmail.com</a></div></div>
+      <div class="contact-line"><div><b>Office</b><span id="addressText">Gopal Tiwari Saw Mill Premises, Dhamtari Road, Abhanpur</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-inner">
+  <span>© 2026 Akshat Tiwari &amp; Associates, Chartered Accountants</span>
+  <button class="footer-admin" id="footerAdminBtn">Admin</button>
+</div></footer>
+
+<!-- Login modal -->
+<div class="overlay" id="loginOverlay">
+  <div class="modal">
+    <h3>Admin login</h3>
+    <p>Sign in with the admin account created in your Firebase console.</p>
+    <div class="field"><label>Email</label><input type="email" id="loginEmail" placeholder="you@example.com"></div>
+    <div class="field"><label>Password</label><input type="password" id="loginPassword" placeholder="••••••••"></div>
+    <div class="msg" id="loginMsg"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="loginCancel">Cancel</button>
+      <button class="btn-save" id="loginSubmit">Log in</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin edit drawer -->
+<div class="admin-drawer" id="adminDrawer">
+  <button class="close-x" id="closeDrawer">✕</button>
+  <h3>Edit site content</h3>
+  <p class="sub">Changes save to the live database and update every visitor's page instantly.</p>
+  <div class="field"><label>Hero title</label><input id="fHeroTitle"></div>
+  <div class="field"><label>Hero subtitle</label><textarea id="fHeroSubtitle"></textarea></div>
+  <hr>
+  <div class="field"><label>Deadline 1 date</label><input id="fD1"></div>
+  <div class="field"><label>Deadline 2 date</label><input id="fD2"></div>
+  <div class="field"><label>Deadline 3 date</label><input id="fD3"></div>
+  <hr>
+  <div class="field"><label>Services (one per line)</label><textarea id="fServices" style="min-height:160px;"></textarea></div>
+  <div class="field"><label>Documents required (one per line)</label><textarea id="fDocs" style="min-height:140px;"></textarea></div>
+  <hr>
+  <div class="field"><label>Phone</label><input id="fPhone"></div>
+  <div class="field"><label>Email</label><input id="fEmail"></div>
+  <div class="field"><label>Office address</label><input id="fAddress"></div>
+  <div class="msg" id="saveMsg"></div>
+  <div class="modal-actions">
+    <button class="btn-cancel" id="cancelEdits">Close</button>
+    <button class="btn-save" id="saveEdits">Save &amp; publish</button>
+  </div>
+</div>
+
+<button class="admin-fab" id="adminFab">✎ Edit content</button>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ⚠️ PASTE YOUR FIREBASE CONFIG HERE (Project Settings → General → Your apps → SDK setup)
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const contentRef = doc(db, "site", "content");
+
+const DEFAULTS = {
+  heroTitle: "Your trust, filed and formalised.",
+  heroSubtitle: "A Chartered Accountancy practice handling income tax, GST, audit and company compliance for individuals and businesses.",
+  d1: "31 JUL 2026", d2: "31 AUG 2026", d3: "31 OCT 2026",
+  phone: "+91 93030 59693",
+  email: "caakshat010326@gmail.com",
+  address: "Gopal Tiwari Saw Mill Premises, Dhamtari Road, Abhanpur",
+  services: ["Accounting Services","Income Tax Return (ITR) Filing","ITR Verification for Bank","Tax Audit","Income Tax Planning & Advisory","GST Registration","GST Return Filing","Private Limited Company Registration","Section 8 Company","Startup Registration","Trust Registration","12A & 80G Registration","Trademark Registration","FSSAI Registration","Annual Compliance","CMA Report","Project Report"],
+  documents: ["Form 16 / Salary details","Home loan interest certificate","Bank interest certificates / passbooks","Rental income details","Capital gain statements","Business / professional income details","Investment proofs (PPF, ELSS, LIC, NSC)","GST returns (where applicable)","PAN & Aadhaar copy","Bank account details","Mobile & email linked with PAN","Previous year's ITR acknowledgement"]
+};
+
+function render(data){
+  document.getElementById('heroTitle').textContent = data.heroTitle;
+  document.getElementById('heroSubtitle').textContent = data.heroSubtitle;
+  document.getElementById('d1').textContent = data.d1;
+  document.getElementById('d2').textContent = data.d2;
+  document.getElementById('d3').textContent = data.d3;
+  document.getElementById('phoneLink1').textContent = "Call for consultation";
+  document.getElementById('phoneLink1').href = "tel:" + data.phone.replace(/\s/g,'');
+  document.getElementById('phoneLink2').textContent = data.phone;
+  document.getElementById('phoneLink2').href = "tel:" + data.phone.replace(/\s/g,'');
+  document.getElementById('emailLink').textContent = data.email;
+  document.getElementById('emailLink').href = "mailto:" + data.email;
+  document.getElementById('addressText').textContent = data.address;
+
+  document.getElementById('servicesGrid').innerHTML = data.services.map(s => `<div class="service-cell">${s}</div>`).join('');
+  document.getElementById('docsGrid').innerHTML = data.documents.map(d => `<div class="doc-item">${d}</div>`).join('');
+
+  const stripHtml = `
+    <span class="strip-item"><span class="dot"></span>ITR-1 & ITR-2 — due <b>${data.d1}</b></span>
+    <span class="strip-item"><span class="dot"></span>ITR-3 & ITR-4 — due <b>${data.d2}</b></span>
+    <span class="strip-item"><span class="dot"></span>Tax Audit cases — due <b>${data.d3}</b></span>
+    <span class="strip-item"><span class="dot"></span>File early. Avoid penalty & interest.</span>`;
+  document.getElementById('stripInner').innerHTML = stripHtml + stripHtml;
+
+  // keep a copy for prefilling the edit form
+  window.__currentData = data;
+}
+
+// Live listener — updates this page instantly whenever anyone (admin) saves
+onSnapshot(contentRef, (snap) => {
+  render(snap.exists() ? snap.data() : DEFAULTS);
+}, (err) => {
+  console.error(err);
+  render(DEFAULTS);
+});
+
+// ===== UI wiring =====
+const loginOverlay = document.getElementById('loginOverlay');
+const loginBtn = document.getElementById('loginBtn');
+const footerAdminBtn = document.getElementById('footerAdminBtn');
+const loginCancel = document.getElementById('loginCancel');
+const loginSubmit = document.getElementById('loginSubmit');
+const loginMsg = document.getElementById('loginMsg');
+const logoutBtn = document.getElementById('logoutBtn');
+const editBtn = document.getElementById('editBtn');
+const adminFab = document.getElementById('adminFab');
+const adminDrawer = document.getElementById('adminDrawer');
+const closeDrawer = document.getElementById('closeDrawer');
+const cancelEdits = document.getElementById('cancelEdits');
+const saveEdits = document.getElementById('saveEdits');
+const saveMsg = document.getElementById('saveMsg');
+const statusPill = document.getElementById('statusPill');
+const editingBadge = document.getElementById('editingBadge');
+
+function openLogin(){ loginOverlay.classList.add('show'); loginMsg.className='msg'; }
+function closeLogin(){ loginOverlay.classList.remove('show'); }
+loginBtn.onclick = openLogin;
+footerAdminBtn.onclick = openLogin;
+loginCancel.onclick = closeLogin;
+
+loginSubmit.onclick = async () => {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPassword').value;
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    closeLogin();
+  } catch (e) {
+    loginMsg.textContent = "Login failed — check email/password, or this account isn't set up yet.";
+    loginMsg.className = "msg error";
+  }
+};
+
+logoutBtn.onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, (user) => {
+  const isAdmin = !!user;
+  loginBtn.style.display = isAdmin ? 'none' : 'inline-block';
+  logoutBtn.style.display = isAdmin ? 'inline-block' : 'none';
+  editBtn.style.display = isAdmin ? 'inline-block' : 'none';
+  adminFab.classList.toggle('show', isAdmin);
+  editingBadge.classList.toggle('show', isAdmin);
+  statusPill.textContent = isAdmin ? ("Admin — " + user.email) : "Client view";
+});
+
+function openDrawer(){
+  const d = window.__currentData || DEFAULTS;
+  document.getElementById('fHeroTitle').value = d.heroTitle;
+  document.getElementById('fHeroSubtitle').value = d.heroSubtitle;
+  document.getElementById('fD1').value = d.d1;
+  document.getElementById('fD2').value = d.d2;
+  document.getElementById('fD3').value = d.d3;
+  document.getElementById('fServices').value = d.services.join('\n');
+  document.getElementById('fDocs').value = d.documents.join('\n');
+  document.getElementById('fPhone').value = d.phone;
+  document.getElementById('fEmail').value = d.email;
+  document.getElementById('fAddress').value = d.address;
+  saveMsg.className = 'msg';
+  adminDrawer.classList.add('show');
+}
+editBtn.onclick = openDrawer;
+adminFab.onclick = openDrawer;
+closeDrawer.onclick = () => adminDrawer.classList.remove('show');
+cancelEdits.onclick = () => adminDrawer.classList.remove('show');
+
+saveEdits.onclick = async () => {
+  const data = {
+    heroTitle: document.getElementById('fHeroTitle').value,
+    heroSubtitle: document.getElementById('fHeroSubtitle').value,
+    d1: document.getElementById('fD1').value,
+    d2: document.getElementById('fD2').value,
+    d3: document.getElementById('fD3').value,
+    services: document.getElementById('fServices').value.split('\n').map(s=>s.trim()).filter(Boolean),
+    documents: document.getElementById('fDocs').value.split('\n').map(s=>s.trim()).filter(Boolean),
+    phone: document.getElementById('fPhone').value,
+    email: document.getElementById('fEmail').value,
+    address: document.getElementById('fAddress').value
+  };
+  try {
+    await setDoc(contentRef, data, { merge: true });
+    saveMsg.textContent = "Saved — live for all visitors now.";
+    saveMsg.className = "msg ok";
+  } catch (e) {
+    saveMsg.textContent = "Save failed — this account may not have admin rights in Firestore rules.";
+    saveMsg.className = "msg error";
+  }
+};
+</script>
+
+</body>
+</html>
